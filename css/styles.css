@@ -130,6 +130,39 @@ nav ul li a.active {
     background-color: var(--primary-blue);
 }
 
+.nav-toggle-checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.nav-toggle-label {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    margin: 0 auto;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.nav-toggle-label span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: var(--white);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-toggle-checkbox:focus-visible ~ .nav-toggle-label {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
+}
+
 /* Anniversary Banner */
 .anniversary-banner {
     background: linear-gradient(135deg, var(--accent-yellow) 0%, var(--accent-yellow-dark) 100%);
@@ -527,9 +560,34 @@ footer a:hover {
         font-size: 1.5rem;
     }
 
+    .nav-toggle-label {
+        display: flex;
+    }
+
+    .nav-toggle-checkbox:checked ~ .nav-toggle-label span:nth-child(1) {
+        transform: translateY(9.5px) rotate(45deg);
+    }
+
+    .nav-toggle-checkbox:checked ~ .nav-toggle-label span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-toggle-checkbox:checked ~ .nav-toggle-label span:nth-child(3) {
+        transform: translateY(-9.5px) rotate(-45deg);
+    }
+
     nav ul {
         flex-direction: column;
         gap: 0.25rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+
+    .nav-toggle-checkbox:checked ~ ul {
+        max-height: 400px;
+        padding-top: 0.5rem;
+        padding-bottom: 0.75rem;
     }
 
     nav ul li a {
