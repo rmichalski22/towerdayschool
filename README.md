@@ -42,9 +42,10 @@ New Tower/
     └── documents/          # PDF documents
         ├── TDSApplication.pdf
         ├── TDSApplicationInfo.pdf
+        ├── TDSApplicationGuidelines.pdf
         ├── TDS_HANDBOOK_2021.pdf
         ├── TDS_Calendar.pdf
-        ├── TuitionSchedule.pdf
+        ├── TDSRatesAndFees.pdf
         └── Opening_Schedule.pdf
 ```
 
